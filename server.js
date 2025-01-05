@@ -1,5 +1,6 @@
 const express = require('express');
 const dotenv = require('dotenv');
+require("dotenv").config();
 const connectDB = require('./config/db');
 const userRoutes = require('./routes/userRoutes');
 const https = require('https');
@@ -10,7 +11,7 @@ const rateLimit = require('express-rate-limit');
 const slowDown = require('express-slow-down');
 const helmet = require('helmet');
 const { IpFilter, IpDeniedError } = require('express-ipfilter');
-const cronJob = require("./cron/cronJob");
+const scheduleEmailJob = require("./cron/emailCron");
 
 // List of blocked IPs
 const blockedIps = ['192.168.1.1', '10.0.0.1'];
@@ -80,9 +81,12 @@ app.use(express.json());
 // Routes
 app.use('/api/users', userRoutes);
 
-// Basic route
+// Start Cron Job
+scheduleEmailJob();
+
+// Routes
 app.get("/", (req, res) => {
-    res.send("Email Service is Running");
+    res.send("Welcome to the Email Service API!");
 });
 
 // Port configuration
