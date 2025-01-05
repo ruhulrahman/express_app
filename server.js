@@ -10,6 +10,7 @@ const rateLimit = require('express-rate-limit');
 const slowDown = require('express-slow-down');
 const helmet = require('helmet');
 const { IpFilter, IpDeniedError } = require('express-ipfilter');
+const cronJob = require("./cron/cronJob");
 
 // List of blocked IPs
 const blockedIps = ['192.168.1.1', '10.0.0.1'];
@@ -78,6 +79,11 @@ app.use(express.json());
 
 // Routes
 app.use('/api/users', userRoutes);
+
+// Basic route
+app.get("/", (req, res) => {
+    res.send("Email Service is Running");
+});
 
 // Port configuration
 const PORT = process.env.PORT || 4000;

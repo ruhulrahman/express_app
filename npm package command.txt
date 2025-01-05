@@ -44,5 +44,13 @@ npx sequelize-cli db:migrate
 //Using TypeORM
 npm install typeorm reflect-metadata pg
 
+//nodemailer: To send emails.
+npm install nodemailer
+
+//node-cron: To schedule tasks.
+npm install node-cron
+
+//handlebars: To create and use email templates.
+npm install handlebars
 
 
